@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TasteSync — Restaurant Feedback System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== LANDING PAGE ==================== -->
+<div id="page-landing" class="page active">
+  <div class="landing-bg"></div>
+  <nav class="landing-nav">
+    <div class="logo"><span class="logo-dot"></span>TasteSync</div>
+    <div style="display:flex;gap:12px;">
+      <button class="btn-outline" onclick="goTo('login')">Admin Login</button>
+    </div>
+  </nav>
+
+  <div class="landing-hero">
+    <div class="hero-left">
+      <div class="hero-tag">🍽️ Restaurant Feedback System</div>
+      <h1 class="hero-h1">Turn feedback into<br><em>better service</em></h1>
+      <p class="hero-sub">A structured platform for restaurants to collect, analyze, and act on customer feedback — in real time.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goTo('feedback')">Leave Feedback →</button>
+        <button class="btn-outline" onclick="goTo('login')">Admin Dashboard</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-title">Live Overview — Pasta Palace KL</div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-num">4.3</div>
+            <div class="stat-label">Avg Rating</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">248</div>
+            <div class="stat-label">Reviews</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">94%</div>
+            <div class="stat-label">Positive</div>
+          </div>
+        </div>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-label"><span>Food Quality</span><span style="color:var(--gold)">★ 4.6</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-label"><span>Service</span><span style="color:var(--gold)">★ 4.2</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:84%"></div></div>
+        </div>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-label"><span>Cleanliness</span><span style="color:var(--gold)">★ 4.5</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="mini-bar-wrap">
+          <div class="mini-bar-label"><span>Wait Time</span><span style="color:var(--gold)">★ 3.8</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:76%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FEEDBACK PAGE ==================== -->
+<div id="page-feedback" class="page">
+  <nav class="feedback-nav">
+    <div class="feedback-logo"><span class="dot"></span>TasteSync</div>
+    <div class="restaurant-name">Reviewing: <strong>Pasta Palace KL</strong></div>
+    <button class="btn-sm ghost" onclick="goTo('landing')">← Back</button>
+  </nav>
+
+  <div class="feedback-body" id="feedback-form-wrap">
+    <div class="feedback-header">
+      <h2>How was your experience?</h2>
+      <p>Your feedback helps us serve you better next time.</p>
+    </div>
+
+    <!-- Ratings -->
+    <div class="feedback-card">
+      <div class="card-section-title">Rate Your Experience</div>
+
+      <div class="rating-row">
+        <div class="rating-label">Food Quality <small>Taste, presentation &amp; freshness</small></div>
+        <div class="stars" data-cat="food" data-value="0">
+          <span class="star" data-val="1">★</span>
+          <span class="star" data-val="2">★</span>
+          <span class="star" data-val="3">★</span>
+          <span class="star" data-val="4">★</span>
+          <span class="star" data-val="5">★</span>
+        </div>
+      </div>
+
+      <div class="rating-row">
+        <div class="rating-label">Service <small>Staff attitude &amp; responsiveness</small></div>
+        <div class="stars" data-cat="service" data-value="0">
+          <span class="star" data-val="1">★</span>
+          <span class="star" data-val="2">★</span>
+          <span class="star" data-val="3">★</span>
+          <span class="star" data-val="4">★</span>
+          <span class="star" data-val="5">★</span>
+        </div>
+      </div>
+
+      <div class="rating-row">
+        <div class="rating-label">Cleanliness <small>Tables, floors &amp; restrooms</small></div>
+        <div class="stars" data-cat="cleanliness" data-value="0">
+          <span class="star" data-val="1">★</span>
+          <span class="star" data-val="2">★</span>
+          <span class="star" data-val="3">★</span>
+          <span class="star" data-val="4">★</span>
+          <span class="star" data-val="5">★</span>
+        </div>
+      </div>
+
+      <div class="rating-row">
+        <div class="rating-label">Wait Time <small>Speed of service &amp; delivery</small></div>
+        <div class="stars" data-cat="wait" data-value="0">
+          <span class="star" data-val="1">★</span>
+          <span class="star" data-val="2">★</span>
+          <span class="star" data-val="3">★</span>
+          <span class="star" data-val="4">★</span>
+          <span class="star" data-val="5">★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comment -->
+    <div class="feedback-card">
+      <div class="card-section-title">Additional Comments</div>
+      <textarea class="comment-box" id="comment-input" placeholder="Tell us more about your visit — what did you love, or what could we improve?"></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitFeedback()">Submit Feedback ✓</button>
+  </div>
+
+  <!-- Thank you state -->
+  <div id="thankyou-state" class="hidden feedback-body">
+    <div class="thankyou">
+      <div class="thankyou-icon">✓</div>
+      <h2>Thank you for your feedback!</h2>
+      <p>Your response has been recorded.<br>We'll use it to improve your next visit.</p>
+      <br>
+      <button class="submit-btn" style="max-width:260px;margin:0 auto;" onclick="resetFeedback()">Submit Another</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="page-login" class="page">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div class="login-logo"><span class="dot"></span>TasteSync</div>
+    <div class="login-sub">Admin Portal — Restaurant Dashboard</div>
+
+    <label class="login-label">Username</label>
+    <input class="login-input" id="login-username" type="text" placeholder="admin" value="admin">
+
+    <label class="login-label">Password</label>
+    <input class="login-input" id="login-password" type="password" placeholder="••••••••" value="password">
+
+    <div id="login-error" class="login-error hidden">Incorrect credentials. Try admin / password.</div>
+
+    <button class="login-btn" onclick="doLogin()">Sign In →</button>
+    <div class="login-hint">Demo credentials pre-filled. Click Sign In.</div>
+
+    <button class="btn-back-landing" onclick="goTo('landing')">← Back to Landing</button>
+  </div>
+</div>
+
+<!-- ==================== ADMIN DASHBOARD ==================== -->
+<div id="page-admin" class="page">
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo"><span class="dot"></span>TasteSync</div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <div class="nav-item active" id="nav-overview" onclick="adminTab(this,'tab-overview')">
+        <span class="nav-icon">📊</span> Overview
+      </div>
+      <div class="nav-item" id="nav-feedback" onclick="adminTab(this,'tab-feedback')">
+        <span class="nav-icon">💬</span> Feedback
+      </div>
+      <div class="nav-item" id="nav-analytics" onclick="adminTab(this,'tab-analytics')">
+        <span class="nav-icon">📈</span> Analytics
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">System</div>
+      <div class="nav-item" onclick="goTo('feedback')">
+        <span class="nav-icon">🔗</span> Customer Form
+      </div>
+      <div class="nav-item" onclick="goTo('landing')">
+        <span class="nav-icon">🏠</span> Landing Page
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="admin-user">
+        <div class="avatar">A</div>
+        <div class="admin-user-info">
+          <strong>Admin</strong>
+          <span>Pasta Palace KL</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <!-- OVERVIEW TAB -->
+    <div id="tab-overview">
+      <div class="admin-topbar">
+        <div class="page-title">Dashboard <span>Last 30 days — Pasta Palace KL</span></div>
+        <div class="topbar-actions">
+          <button class="btn-sm ghost" onclick="exportPDF()">📥 Export PDF</button>
+          <button class="btn-sm solid" onclick="showNewReport()">+ New Report</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Feedback</div>
+          <div class="stat-card-value">248</div>
+          <div class="stat-card-sub up">↑ 12% from last month</div>
+          <div class="stat-card-bg">💬</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Average Rating</div>
+          <div class="stat-card-value">4.3</div>
+          <div class="stat-card-sub up">↑ 0.2 from last month</div>
+          <div class="stat-card-bg">⭐</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Open Issues</div>
+          <div class="stat-card-value">12</div>
+          <div class="stat-card-sub" style="color:#d97706">↓ 3 from last week</div>
+          <div class="stat-card-bg">⚠️</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Satisfaction Rate</div>
+          <div class="stat-card-value">94%</div>
+          <div class="stat-card-sub up">↑ 2% from last month</div>
+          <div class="stat-card-bg">😊</div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">Weekly Feedback Volume</div>
+          <div class="chart-sub">Number of reviews submitted per day</div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Category Scores</div>
+          <div class="chart-sub">Average ratings this month</div>
+          <div class="cat-bars">
+            <div class="cat-item">
+              <div class="cat-top"><span class="cat-name">Food Quality</span><span class="cat-score">4.6 <span class="cat-stars">★★★★★</span></span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:92%"></div></div>
+            </div>
+            <div class="cat-item">
+              <div class="cat-top"><span class="cat-name">Service</span><span class="cat-score">4.2 <span class="cat-stars">★★★★</span></span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:84%"></div></div>
+            </div>
+            <div class="cat-item">
+              <div class="cat-top"><span class="cat-name">Cleanliness</span><span class="cat-score">4.5 <span class="cat-stars">★★★★★</span></span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:90%"></div></div>
+            </div>
+            <div class="cat-item">
+              <div class="cat-top"><span class="cat-name">Wait Time</span><span class="cat-score">3.8 <span class="cat-stars">★★★★</span></span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:76%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback-table-card">
+        <div class="table-header">
+          <div class="table-title">Recent Feedback</div>
+          <div class="topbar-actions">
+            <button class="btn-sm ghost" onclick="adminTab(document.getElementById('nav-feedback'),'tab-feedback')">View All →</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Rating</th>
+              <th>Comment</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recent-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FEEDBACK TAB -->
+    <div id="tab-feedback" style="display:none">
+      <div class="admin-topbar">
+        <div class="page-title">All Feedback <span id="feedback-count-label">248 entries total</span></div>
+        <div class="topbar-actions">
+          <button class="btn-sm ghost" onclick="exportExcel()">📥 Export Excel</button>
+        </div>
+      </div>
+      <div class="feedback-table-card">
+        <div class="table-header">
+          <div class="table-title">Feedback Entries</div>
+          <div class="table-filter">
+            <button class="filter-btn active" onclick="filterTable(this,'all')">All</button>
+            <button class="filter-btn" onclick="filterTable(this,'new')">New</button>
+            <button class="filter-btn" onclick="filterTable(this,'resolved')">Resolved</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Food</th>
+              <th>Service</th>
+              <th>Clean</th>
+              <th>Wait</th>
+              <th>Comment</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="all-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANALYTICS TAB -->
+    <div id="tab-analytics" style="display:none">
+      <div class="admin-topbar">
+        <div class="page-title">Analytics <span>Trends &amp; insights</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div class="chart-card">
+          <div class="chart-title">Top Complaint Categories</div>
+          <div class="chart-sub">Issues mentioned most in feedback</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Long wait time</span><span style="color:var(--red);font-weight:600">38%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:38%;background:var(--red)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Cold food</span><span style="color:var(--red);font-weight:600">22%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:22%;background:var(--red)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Noisy environment</span><span style="color:var(--red);font-weight:600">17%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:17%;background:var(--red)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Restroom cleanliness</span><span style="color:var(--red);font-weight:600">14%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:14%;background:var(--red)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Portion size</span><span style="color:var(--red);font-weight:600">9%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:9%;background:var(--red)"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Sentiment Breakdown</div>
+          <div class="chart-sub">Overall customer sentiment distribution</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>😊 Positive (4-5 stars)</span><span style="color:var(--green);font-weight:600">68%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:68%;background:var(--green)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>😐 Neutral (3 stars)</span><span style="color:#d97706;font-weight:600">20%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:20%;background:#d97706"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>😞 Negative (1-2 stars)</span><span style="color:var(--red);font-weight:600">12%</span></div>
+              <div class="cat-track"><div class="cat-fill" style="width:12%;background:var(--red)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly trend chart -->
+      <div class="chart-card" style="margin-bottom:16px;">
+        <div class="chart-title">Monthly Rating Trend</div>
+        <div class="chart-sub">Average overall rating per month (Nov–Apr)</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:16px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+            <span style="font-size:11px;font-weight:600;color:var(--muted)">3.9</span>
+            <div style="width:100%;height:62px;background:linear-gradient(180deg,var(--red),#8B0000);border-radius:6px 6px 0 0;"></div>
+            <span style="font-size:10px;color:var(--muted)">Nov</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+            <span style="font-size:11px;font-weight:600;color:var(--muted)">3.9</span>
+            <div style="width:100%;height:62px;background:linear-gradient(180deg,var(--red),#8B0000);border-radius:6px 6px 0 0;"></div>
+            <span style="font-size:10px;color:var(--muted)">Dec</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+            <span style="font-size:11px;font-weight:600;color:var(--muted)">4.0</span>
+            <div style="width:100%;height:68px;background:linear-gradient(180deg,var(--red),#8B0000);border-radius:6px 6px 0 0;"></div>
+            <span style="font-size:10px;color:var(--muted)">Jan</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+            <span style="font-size:11px;font-weight:600;color:var(--muted)">4.1</span>
+            <div style="width:100%;height:73px;background:linear-gradient(180deg,var(--red),#8B0000);border-radius:6px 6px 0 0;"></div>
+            <span style="font-size:10px;color:var(--muted)">Feb</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+            <span style="font-size:11px;font-weight:600;color:var(--muted)">4.2</span>
+            <div style="width:100%;height:78px;background:linear-gradient(180deg,var(--red),#8B0000);border-radius:6px 6px 0 0;"></div>
+            <span style="font-size:10px;color:var(--muted)">Mar</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+            <span style="font-size:11px;font-weight:600;color:var(--gold)">4.3</span>
+            <div style="width:100%;height:84px;background:linear-gradient(180deg,var(--gold),#B8860B);border-radius:6px 6px 0 0;"></div>
+            <span style="font-size:10px;color:var(--muted)">Apr</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modal-name">Customer Review</h3>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-comment" id="modal-comment"></div>
+    <div class="modal-ratings" id="modal-ratings"></div>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<!-- New Report Modal -->
+<div class="modal-overlay" id="report-modal">
+  <div class="modal">
+    <h3>Generate New Report</h3>
+    <div class="modal-meta">Select report type and date range</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin:16px 0;">
+      <select class="report-select" id="report-type">
+        <option>Weekly Summary</option>
+        <option>Monthly Overview</option>
+        <option>Category Analysis</option>
+        <option>Complaint Report</option>
+      </select>
+      <select class="report-select" id="report-range">
+        <option>Last 7 days</option>
+        <option>Last 30 days</option>
+        <option>Last 90 days</option>
+        <option>This year</option>
+      </select>
+    </div>
+    <button class="modal-close" onclick="generateReport()" style="margin-bottom:10px;">Generate Report</button>
+    <button class="modal-close" style="background:var(--dark3)" onclick="closeReportModal()">Cancel</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
