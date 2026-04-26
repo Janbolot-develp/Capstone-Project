@@ -24,7 +24,14 @@
 const API = '';
 
 async function apiGet(path) {
-  const res = await fetch(API + path);
+  const token = localStorage.getItem('token');
+
+  const res = await fetch(path, {
+    headers: {
+      'Authorization': token
+    }
+  });
+
   return res.json();
 }
 
@@ -68,25 +75,35 @@ function updateGlobalNav(page) {
    Credentials: admin / password (demo)
    ============================================================ */
 
-const DEMO_USER = 'admin';
-const DEMO_PASS = 'password';
-
-/**
- * Validates login credentials and navigates to admin or shows error.
- */
-function doLogin() {
+async function doLogin() {
   const username = document.getElementById('login-username').value.trim();
   const password = document.getElementById('login-password').value;
   const errorEl = document.getElementById('login-error');
 
-  if (username === DEMO_USER && password === DEMO_PASS) {
-    errorEl.classList.add('hidden');
-    goTo('admin');
-    showToast('Welcome back, Admin! 👋');
-  } else {
-    errorEl.classList.remove('hidden');
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    const data = await res.json();
+
+    console.log(data); // debugging
+
+    if (data.token) {
+      localStorage.setItem('token', data.token);
+      errorEl.classList.add('hidden');
+      goTo('admin');
+    } else {
+      errorEl.classList.remove('hidden');
+    }
+
+  } catch (err) {
+    console.error(err);
   }
 }
+
 
 // Allow pressing Enter in login inputs
 document.addEventListener('DOMContentLoaded', () => {
@@ -481,4 +498,35 @@ document.addEventListener('DOMContentLoaded', () => {
   populateRecent();
   populateAll();
   buildBarChart();
+});
+
+
+// new
+async function loadAllData() {
+  try {
+    const data = await apiGet('/api/feedback');
+
+    // Преобразуем данные из backend в frontend формат
+    feedbackData = data.map(item => ({
+      name: item.name || 'Guest',
+      food: item.food,
+      service: item.service,
+      clean: item.cleanliness,
+      wait: item.wait_time,
+      comment: item.comment,
+      date: new Date(item.created_at).toLocaleDateString(),
+      status: 'new'
+    }));
+
+    populateRecent();
+    populateAll();
+  } catch (err) {
+    console.error('Error loading data:', err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  initStarRatings();
+  buildBarChart();
+  await loadAllData();
 });
